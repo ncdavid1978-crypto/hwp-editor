@@ -18,17 +18,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="한글 에디터" />
     <meta name="format-detection" content="telephone=no" />
-    <script type="module" crossorigin src="./assets/index-DMEtAJ-g.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C45NHh49.css">
+    <script type="module" crossorigin src="./assets/index-BCzEEfbv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D39mHZHU.css">
   </head>
   <body>
     <header class="appbar" id="appbar">
       <div class="brand">
-        <img class="brand-mark" src="./icons/icon.svg" alt="" width="34" height="34" />
-        <div class="brand-text">
-          <h1>한글 에디터</h1>
-          <p class="brand-sub">HWP · HWPX</p>
-        </div>
+        <img class="brand-mark" src="./icons/icon.svg" alt="" width="24" height="24" />
+        <h1 class="brand-name">한글 에디터</h1>
       </div>
 
       <div class="docmeta" id="docmeta" hidden>
@@ -37,33 +34,48 @@
       </div>
 
       <nav class="actions" aria-label="문서 작업">
-        <button id="btn-open" class="btn btn-primary" type="button">
+        <button id="btn-open" class="btn btn-primary" type="button" aria-label="파일 열기">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h4l1.8 2h7.8a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M12 10.6v4.6m0 0-1.9-1.9M12 15.2l1.9-1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>파일 열기</span>
+          <span class="lbl">파일 열기</span>
         </button>
         <button id="btn-save-hwp" class="btn" type="button" aria-label="HWP 파일로 저장" disabled>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4.5v9.2m0 0 3.2-3.2M12 13.7 8.8 10.5M5 17.2v1.1A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>HWP<span class="label-extra"> 저장</span></span>
+          <span class="lbl">HWP<span class="label-extra"> 저장</span></span>
         </button>
         <button id="btn-save-hwpx" class="btn" type="button" aria-label="HWPX 파일로 저장" disabled>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4.5v9.2m0 0 3.2-3.2M12 13.7 8.8 10.5M5 17.2v1.1A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>HWPX<span class="label-extra"> 저장</span></span>
+          <span class="lbl">HWPX<span class="label-extra"> 저장</span></span>
         </button>
-        <button id="btn-new" class="btn btn-ghost" type="button" disabled>
+        <button id="btn-new" class="btn btn-ghost" type="button" aria-label="새 문서" disabled>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 5.5h8.2L18 9.3v9.2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M13.8 5.5v4h4.1M12 11.2v5M9.5 13.7h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>새 문서</span>
+          <span class="lbl">새 문서</span>
         </button>
       </nav>
+
+      <div class="zoomctl" id="zoomctl" role="group" aria-label="문서 화면 배율" hidden>
+        <button id="btn-zoom-out" class="zbtn" type="button" aria-label="축소" title="축소">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="zoom-value" class="zval" type="button" aria-label="현재 배율 100%. 누르면 100%로 되돌립니다" title="100%로 되돌리기">100%</button>
+        <button id="btn-zoom-in" class="zbtn" type="button" aria-label="확대" title="확대">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="btn-zoom-fit" class="zbtn zfit" type="button" aria-label="화면 폭에 맞추기" title="화면 폭에 맞추기">맞춤</button>
+      </div>
 
       <input
         type="file"
