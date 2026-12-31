@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>한글 에디터 — HWP·HWPX 열기·편집</title>
+    <meta
+      name="description"
+      content="HWP(한글)·HWPX 문서를 브라우저에서 바로 열어 편집하고 저장하는 앱. 파일은 서버로 전송되지 않고 내 기기에서 처리됩니다."
+    />
+    <meta name="theme-color" content="#0f6b5c" />
+    <meta name="color-scheme" content="light" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="한글 에디터" />
+    <meta name="format-detection" content="telephone=no" />
+    <script type="module" crossorigin src="./assets/index-DMEtAJ-g.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C45NHh49.css">
+  </head>
+  <body>
+    <header class="appbar" id="appbar">
+      <div class="brand">
+        <img class="brand-mark" src="./icons/icon.svg" alt="" width="34" height="34" />
+        <div class="brand-text">
+          <h1>한글 에디터</h1>
+          <p class="brand-sub">HWP · HWPX</p>
+        </div>
+      </div>
+
+      <div class="docmeta" id="docmeta" hidden>
+        <span class="docname" id="doc-name" title=""></span>
+        <span class="pagebadge" id="page-count" aria-label="쪽수"></span>
+      </div>
+
+      <nav class="actions" aria-label="문서 작업">
+        <button id="btn-open" class="btn btn-primary" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h4l1.8 2h7.8a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 10.6v4.6m0 0-1.9-1.9M12 15.2l1.9-1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>파일 열기</span>
+        </button>
+        <button id="btn-save-hwp" class="btn" type="button" aria-label="HWP 파일로 저장" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.5v9.2m0 0 3.2-3.2M12 13.7 8.8 10.5M5 17.2v1.1A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>HWP<span class="label-extra"> 저장</span></span>
+        </button>
+        <button id="btn-save-hwpx" class="btn" type="button" aria-label="HWPX 파일로 저장" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.5v9.2m0 0 3.2-3.2M12 13.7 8.8 10.5M5 17.2v1.1A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>HWPX<span class="label-extra"> 저장</span></span>
+        </button>
+        <button id="btn-new" class="btn btn-ghost" type="button" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 5.5h8.2L18 9.3v9.2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M13.8 5.5v4h4.1M12 11.2v5M9.5 13.7h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>새 문서</span>
+        </button>
+      </nav>
+
+      <input
+        type="file"
+        id="file-input"
+        accept=".hwp,.hwpx,application/x-hwp,application/vnd.hancom.hwpx"
+        hidden
+      />
+    </header>
+
+    <main class="stage">
+      <div id="editor" class="editor-host" aria-label="문서 편집기"></div>
+
+      <section id="start-screen" class="start-screen" aria-labelledby="start-title">
+        <div class="start-card">
+          <div class="dropzone" id="dropzone">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40">
+                <path d="M13 6h15.5L37 14.5V39a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z" fill="#dcefea" stroke="#0f6b5c" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M28 6v9h9" fill="none" stroke="#0f6b5c" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M15 23h18M15 29h18M15 35h11" fill="none" stroke="#0f6b5c" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 id="start-title">한글 파일을 열어 편집하세요</h2>
+            <p class="lead">.hwp · .hwpx 파일을 여기로 끌어다 놓거나 아래 버튼으로 선택하세요.</p>
+            <button id="btn-pick" class="btn btn-primary btn-lg" type="button">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h4l1.8 2h7.8a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <span>파일 선택 (.hwp / .hwpx)</span>
+            </button>
+            <p class="privacy">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                <path d="M7 10.5V8.4a5 5 0 0 1 10 0v2.1M6 10.5h12a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 18 19.5H6A1.5 1.5 0 0 1 4.5 18v-6A1.5 1.5 0 0 1 6 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>서버로 전송되지 않고 내 기기에서 바로 열리고 편집됩니다</span>
+            </p>
+          </div>
+
+          <div class="start-foot">
+            <button id="btn-blank" class="btn btn-ghost" type="button">빈 편집기 열기</button>
+            <p class="editor-status" id="editor-status" role="status">
+              <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+              <span id="editor-status-text">편집기 준비 중…</span>
+            </p>
+          </div>
+
+          <div class="error-banner" id="start-error" role="alert" hidden>
+            <span id="start-error-text"></span>
+            <button id="btn-retry" class="btn btn-sm" type="button">다시 시도</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="busy" class="busy" hidden role="status" aria-live="polite">
+        <div class="busy-card">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="busy-text">문서를 여는 중…</span>
+        </div>
+      </div>
+    </main>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  </body>
+</html>
