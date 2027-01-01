@@ -12,14 +12,14 @@
     <meta name="color-scheme" content="light" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="한글 에디터" />
     <meta name="format-detection" content="telephone=no" />
-    <script type="module" crossorigin src="./assets/index-BCzEEfbv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D39mHZHU.css">
+    <script type="module" crossorigin src="./assets/index-2ytSim7y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BDjx1ih0.css">
   </head>
   <body>
     <header class="appbar" id="appbar">
@@ -115,7 +115,15 @@
           </div>
 
           <div class="start-foot">
-            <button id="btn-blank" class="btn btn-ghost" type="button">빈 편집기 열기</button>
+            <div class="start-actions">
+              <button id="btn-blank" class="btn btn-ghost" type="button">빈 편집기 열기</button>
+              <button id="btn-install" class="btn btn-install" type="button" hidden>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4.2v9.4m0 0 3.2-3.2M12 13.6 8.8 10.4M5 17.2v1.1A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>앱으로 설치</span>
+              </button>
+            </div>
             <p class="editor-status" id="editor-status" role="status">
               <span class="status-dot" id="status-dot" aria-hidden="true"></span>
               <span id="editor-status-text">편집기 준비 중…</span>
