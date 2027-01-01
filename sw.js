@@ -11,7 +11,7 @@
  */
 
 const CACHE_PREFIX = 'hwp-editor-';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const SW_URL = new URL(self.location.href);

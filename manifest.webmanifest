@@ -36,5 +36,16 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/x-hwp": [".hwp"],
+        "application/vnd.hancom.hwpx": [".hwpx"],
+        "application/haansofthwp": [".hwp"],
+        "application/haansofthwpx": [".hwpx"]
+      }
+    }
   ]
 }
